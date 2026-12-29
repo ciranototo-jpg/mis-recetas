@@ -3,35 +3,265 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mis Recetas</title>
+  <title>Mis Recetas con Imágenes</title>
   <style>
     body {
       font-family: Arial, sans-serif;
-      max-width: 750px;
+      max-width: 820px;
       margin: 40px auto;
       padding: 0 20px;
-      background-color: #fafafa;
+      background-color: #f9f7f4;
       color: #222;
     }
     h1 {
-      color: #c0392b;
+      color: #b83227;
+      margin-bottom: 6px;
+    }
+    .sub {
+      color: #555;
+      margin-top: 0;
+      margin-bottom: 20px;
+    }
+    input, textarea, button {
+      font-family: Arial, sans-serif;
+      font-size: 15px;
+      box-sizing: border-box;
+    }
+    #buscador {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      margin-bottom: 24px;
+    }
+    .formulario {
+      background: #ffffff;
+      border: 1px solid #e0dcd5;
+      border-radius: 8px;
+      padding: 18px 22px;
+      margin-bottom: 28px;
+    }
+    .formulario h2 {
+      margin-top: 0;
+      color: #2c3e50;
+    }
+    .campo {
+      margin-bottom: 12px;
+    }
+    .campo label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+    .campo input[type="text"],
+    .campo textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      background-color: #b83227;
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #96251c;
     }
     .receta {
       background: #ffffff;
-      border: 1px solid #ddd;
+      border: 1px solid #e0dcd5;
       border-radius: 8px;
-      padding: 16px 20px;
+      padding: 18px 22px;
       margin-bottom: 20px;
+    }
+    .encabezado-receta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+    .encabezado-receta h2 {
+      margin: 0;
+      color: #2c3e50;
+    }
+    .foto-resultado {
+      width: 96px;
+      height: 96px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      flex-shrink: 0;
+    }
+    ul {
+      padding-left: 20px;
+      margin-top: 6px;
     }
   </style>
 </head>
 <body>
   <h1>Libro de Recetas</h1>
+  <p class="sub">Agrega tus recetas con medidas en ml, L, g y kg, y muestra la foto junto al nombre.</p>
 
-  <div class="receta">
-    <h2>Panqueques fáciles</h2>
-    <p><strong>Ingredientes:</strong> 1 taza de harina, 1 taza de leche, 1 huevo, 1 cucharada de azúcar.</p>
-    <p><strong>Preparación:</strong> Mezcla todo hasta que no haya grumos y cocina cucharadas en una sartén caliente con un poco de manteca.</p>
+  <input type="text" id="buscador" placeholder="Busca una receta, ingrediente o medida (ml, L, g, kg)...">
+
+  <form class="formulario" id="form-receta">
+    <h2>Agregar nueva receta</h2>
+
+    <div class="campo">
+      <label for="titulo">Nombre de la receta</label>
+      <input type="text" id="titulo" placeholder="Ej. Bizcochuelo casero" required>
+    </div>
+
+    <div class="campo">
+      <label for="imagen-url">Enlace de la imagen (URL)</label>
+      <input type="text" id="imagen-url" placeholder="https://ejemplo.com/foto.jpg">
+    </div>
+
+    <div class="campo">
+      <label for="imagen-archivo">O elige una imagen desde tu dispositivo</label>
+      <input type="file" id="imagen-archivo" accept="image/*">
+    </div>
+
+    <div class="campo">
+      <label for="ingredientes">Ingredientes (uno por línea)</label>
+      <textarea id="ingredientes" rows="4" placeholder="300 g de harina&#10;200 ml de leche&#10;150 g de azúcar" required></textarea>
+    </div>
+
+    <div class="campo">
+      <label for="preparacion">Preparación</label>
+      <textarea id="preparacion" rows="3" placeholder="Explica los pasos de preparación..." required></textarea>
+    </div>
+
+    <button type="submit">Agregar receta</button>
+  </form>
+
+  <div id="lista-recetas">
+    <div class="receta">
+      <div class="encabezado-receta">
+        <h2>Masa para panqueques</h2>
+        <img class="foto-resultado" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Pancakes_with_maple_syrup_%281%29.jpg/320px-Pancakes_with_maple_syrup_%281%29.jpg" alt="Panqueques listos">
+      </div>
+      <p><strong>Ingredientes:</strong></p>
+      <ul>
+        <li>250 g de harina</li>
+        <li>500 ml de leche</li>
+        <li>50 g de manteca derretida</li>
+        <li>2 huevos</li>
+      </ul>
+      <p><strong>Preparación:</strong> Bate los huevos con la leche y la manteca. Incorpora la harina de a poco y cocina en sartén.</p>
+    </div>
+
+    <div class="receta">
+      <div class="encabezado-receta">
+        <h2>Limonada fresca</h2>
+        <img class="foto-resultado" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Lemonade_with_mint.jpg/320px-Lemonade_with_mint.jpg" alt="Limonada fresca">
+      </div>
+      <p><strong>Ingredientes:</strong></p>
+      <ul>
+        <li>1 L de agua fría</li>
+        <li>150 ml de jugo de limón</li>
+        <li>120 g de azúcar</li>
+      </ul>
+      <p><strong>Preparación:</strong> Mezcla bien el agua, el azúcar y el jugo de limón hasta disolver.</p>
+    </div>
   </div>
+
+  <script>
+    const buscador = document.getElementById("buscador");
+    const formReceta = document.getElementById("form-receta");
+    const listaRecetas = document.getElementById("lista-recetas");
+    const inputArchivo = document.getElementById("imagen-archivo");
+    const inputUrl = document.getElementById("imagen-url");
+
+    function filtrarRecetas() {
+      const texto = buscador.value.toLowerCase().trim();
+      const recetas = document.querySelectorAll(".receta");
+      recetas.forEach((receta) => {
+        const contenido = receta.textContent.toLowerCase();
+        receta.style.display = contenido.includes(texto) ? "block" : "none";
+      });
+    }
+
+    buscador.addEventListener("input", filtrarRecetas);
+
+    function crearTarjetaReceta(titulo, ingredientesTexto, preparacion, imagenSrc) {
+      const tarjeta = document.createElement("div");
+      tarjeta.className = "receta";
+
+      const encabezado = document.createElement("div");
+      encabezado.className = "encabezado-receta";
+
+      const h2 = document.createElement("h2");
+      h2.textContent = titulo;
+      encabezado.appendChild(h2);
+
+      if (imagenSrc) {
+        const img = document.createElement("img");
+        img.className = "foto-resultado";
+        img.src = imagenSrc;
+        img.alt = "Resultado de " + titulo;
+        encabezado.appendChild(img);
+      }
+
+      const pIng = document.createElement("p");
+      const strongIng = document.createElement("strong");
+      strongIng.textContent = "Ingredientes:";
+      pIng.appendChild(strongIng);
+
+      const ul = document.createElement("ul");
+      ingredientesTexto
+        .split("\n")
+        .map((item) => item.trim())
+        .filter((item) => item.length > 0)
+        .forEach((ing) => {
+          const li = document.createElement("li");
+          li.textContent = ing;
+          ul.appendChild(li);
+        });
+
+      const pPrep = document.createElement("p");
+      const strongPrep = document.createElement("strong");
+      strongPrep.textContent = "Preparación: ";
+      pPrep.appendChild(strongPrep);
+      pPrep.appendChild(document.createTextNode(preparacion));
+
+      tarjeta.appendChild(encabezado);
+      tarjeta.appendChild(pIng);
+      tarjeta.appendChild(ul);
+      tarjeta.appendChild(pPrep);
+
+      listaRecetas.prepend(tarjeta);
+      filtrarRecetas();
+    }
+
+    formReceta.addEventListener("submit", (evento) => {
+      evento.preventDefault();
+
+      const titulo = document.getElementById("titulo").value.trim();
+      const ingredientesTexto = document.getElementById("ingredientes").value;
+      const preparacion = document.getElementById("preparacion").value.trim();
+      const url = inputUrl.value.trim();
+      const archivo = inputArchivo.files[0];
+
+      if (!titulo || !preparacion) return;
+
+      if (archivo) {
+        const lector = new FileReader();
+        lector.onload = () => {
+          crearTarjetaReceta(titulo, ingredientesTexto, preparacion, lector.result);
+          formReceta.reset();
+        };
+        lector.readAsDataURL(archivo);
+      } else {
+        crearTarjetaReceta(titulo, ingredientesTexto, preparacion, url);
+        formReceta.reset();
+      }
+    });
+  </script>
 </body>
 </html>
