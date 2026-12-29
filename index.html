@@ -22,7 +22,7 @@
       margin-top: 0;
       margin-bottom: 20px;
     }
-    input, textarea, button {
+    input, textarea, select, button {
       font-family: Arial, sans-serif;
       font-size: 15px;
       box-sizing: border-box;
@@ -54,11 +54,35 @@
       margin-bottom: 4px;
     }
     .campo input[type="text"],
+    .campo input[type="number"],
+    .campo select,
     .campo textarea {
       width: 100%;
       padding: 8px 10px;
       border: 1px solid #ccc;
       border-radius: 6px;
+    }
+    .fila-medida {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .fila-medida input[type="number"] {
+      width: 130px;
+    }
+    .fila-medida select {
+      width: 150px;
+    }
+    .fila-medida input[type="text"] {
+      flex: 1;
+    }
+    .btn-secundario {
+      background-color: #2c3e50;
+      margin-bottom: 14px;
+    }
+    .btn-secundario:hover {
+      background-color: #1f2d3b;
     }
     button {
       background-color: #b83227;
@@ -105,9 +129,9 @@
 </head>
 <body>
   <h1>Libro de Recetas</h1>
-  <p class="sub">Agrega tus recetas con medidas en ml, L, g y kg, y muestra la foto junto al nombre.</p>
+  <p class="sub">Escribe la cantidad y el tipo de medida (ml, litros, kilos, miligramos) junto a cada ingrediente.</p>
 
-  <input type="text" id="buscador" placeholder="Busca una receta, ingrediente o medida (ml, L, g, kg)...">
+  <input type="text" id="buscador" placeholder="Busca una receta, ingrediente o medida (ml, litros, kilos, miligramos)...">
 
   <form class="formulario" id="form-receta">
     <h2>Agregar nueva receta</h2>
@@ -128,9 +152,23 @@
     </div>
 
     <div class="campo">
-      <label for="ingredientes">Ingredientes (uno por línea)</label>
-      <textarea id="ingredientes" rows="4" placeholder="300 g de harina&#10;200 ml de leche&#10;150 g de azúcar" required></textarea>
+      <label>Ingredientes (cantidad + tipo de medida + ingrediente)</label>
+      <div id="contenedor-ingredientes">
+        <div class="fila-medida">
+          <input type="number" step="any" min="0" class="cant-ing" placeholder="Ej. 500" required>
+          <select class="tipo-ing">
+            <option value="ml">ml</option>
+            <option value="litros">litros</option>
+            <option value="kilos">kilos</option>
+            <option value="miligramos">miligramos</option>
+            <option value="gramos">gramos</option>
+          </select>
+          <input type="text" class="nom-ing" placeholder="de leche" required>
+        </div>
+      </div>
     </div>
+
+    <button type="button" class="btn-secundario" id="btn-agregar-ing">+ Agregar otro ingrediente</button>
 
     <div class="campo">
       <label for="preparacion">Preparación</label>
@@ -148,26 +186,12 @@
       </div>
       <p><strong>Ingredientes:</strong></p>
       <ul>
-        <li>250 g de harina</li>
+        <li>250 miligramos de sal fina</li>
         <li>500 ml de leche</li>
-        <li>50 g de manteca derretida</li>
-        <li>2 huevos</li>
+        <li>1 kilos de harina</li>
+        <li>2 litros de agua para hervir fruta</li>
       </ul>
-      <p><strong>Preparación:</strong> Bate los huevos con la leche y la manteca. Incorpora la harina de a poco y cocina en sartén.</p>
-    </div>
-
-    <div class="receta">
-      <div class="encabezado-receta">
-        <h2>Limonada fresca</h2>
-        <img class="foto-resultado" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Lemonade_with_mint.jpg/320px-Lemonade_with_mint.jpg" alt="Limonada fresca">
-      </div>
-      <p><strong>Ingredientes:</strong></p>
-      <ul>
-        <li>1 L de agua fría</li>
-        <li>150 ml de jugo de limón</li>
-        <li>120 g de azúcar</li>
-      </ul>
-      <p><strong>Preparación:</strong> Mezcla bien el agua, el azúcar y el jugo de limón hasta disolver.</p>
+      <p><strong>Preparación:</strong> Mezcla los ingredientes líquidos con la harina y cocina en sartén caliente.</p>
     </div>
   </div>
 
@@ -177,6 +201,29 @@
     const listaRecetas = document.getElementById("lista-recetas");
     const inputArchivo = document.getElementById("imagen-archivo");
     const inputUrl = document.getElementById("imagen-url");
+    const contenedorIngredientes = document.getElementById("contenedor-ingredientes");
+    const btnAgregarIng = document.getElementById("btn-agregar-ing");
+
+    function crearFilaIngrediente() {
+      const fila = document.createElement("div");
+      fila.className = "fila-medida";
+      fila.innerHTML = `
+        <input type="number" step="any" min="0" class="cant-ing" placeholder="Ej. 2" required>
+        <select class="tipo-ing">
+          <option value="ml">ml</option>
+          <option value="litros">litros</option>
+          <option value="kilos">kilos</option>
+          <option value="miligramos">miligramos</option>
+          <option value="gramos">gramos</option>
+        </select>
+        <input type="text" class="nom-ing" placeholder="de harina" required>
+      `;
+      return fila;
+    }
+
+    btnAgregarIng.addEventListener("click", () => {
+      contenedorIngredientes.appendChild(crearFilaIngrediente());
+    });
 
     function filtrarRecetas() {
       const texto = buscador.value.toLowerCase().trim();
@@ -189,7 +236,7 @@
 
     buscador.addEventListener("input", filtrarRecetas);
 
-    function crearTarjetaReceta(titulo, ingredientesTexto, preparacion, imagenSrc) {
+    function crearTarjetaReceta(titulo, ingredientesLista, preparacion, imagenSrc) {
       const tarjeta = document.createElement("div");
       tarjeta.className = "receta";
 
@@ -214,15 +261,11 @@
       pIng.appendChild(strongIng);
 
       const ul = document.createElement("ul");
-      ingredientesTexto
-        .split("\n")
-        .map((item) => item.trim())
-        .filter((item) => item.length > 0)
-        .forEach((ing) => {
-          const li = document.createElement("li");
-          li.textContent = ing;
-          ul.appendChild(li);
-        });
+      ingredientesLista.forEach((ing) => {
+        const li = document.createElement("li");
+        li.textContent = ing;
+        ul.appendChild(li);
+      });
 
       const pPrep = document.createElement("p");
       const strongPrep = document.createElement("strong");
@@ -243,23 +286,40 @@
       evento.preventDefault();
 
       const titulo = document.getElementById("titulo").value.trim();
-      const ingredientesTexto = document.getElementById("ingredientes").value;
       const preparacion = document.getElementById("preparacion").value.trim();
       const url = inputUrl.value.trim();
       const archivo = inputArchivo.files[0];
 
-      if (!titulo || !preparacion) return;
+      const filas = contenedorIngredientes.querySelectorAll(".fila-medida");
+      const ingredientesLista = [];
+
+      filas.forEach((fila) => {
+        const cant = fila.querySelector(".cant-ing").value.trim();
+        const tipo = fila.querySelector(".tipo-ing").value;
+        const nombre = fila.querySelector(".nom-ing").value.trim();
+        if (cant && nombre) {
+          ingredientesLista.push(`${cant} ${tipo} ${nombre}`);
+        }
+      });
+
+      if (!titulo || !preparacion || ingredientesLista.length === 0) return;
+
+      const limpiarFormulario = () => {
+        formReceta.reset();
+        contenedorIngredientes.innerHTML = "";
+        contenedorIngredientes.appendChild(crearFilaIngrediente());
+      };
 
       if (archivo) {
         const lector = new FileReader();
         lector.onload = () => {
-          crearTarjetaReceta(titulo, ingredientesTexto, preparacion, lector.result);
-          formReceta.reset();
+          crearTarjetaReceta(titulo, ingredientesLista, preparacion, lector.result);
+          limpiarFormulario();
         };
         lector.readAsDataURL(archivo);
       } else {
-        crearTarjetaReceta(titulo, ingredientesTexto, preparacion, url);
-        formReceta.reset();
+        crearTarjetaReceta(titulo, ingredientesLista, preparacion, url);
+        limpiarFormulario();
       }
     });
   </script>
